@@ -1,0 +1,46 @@
+{
+  "name": "prisma-queries",
+  "version": "1.0.0",
+  "description": "Ejemplo de esquema Prisma (PostgreSQL) con docker-compose",
+  "private": true,
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d",
+    "migrate": "prisma migrate dev",
+    "generate": "prisma generate",
+    "studio": "prisma studio",
+    "seed": "node prisma/seed.js",
+    "typecheck": "tsc",
+    "consultas:1": "tsx prisma/consultas/1-consultas-sobre-una-tabla.ts",
+    "consultas:2": "tsx prisma/consultas/2-consultas-multitabla-composicion-interna.ts",
+    "consultas:3": "tsx prisma/consultas/3-consultas-multitabla-composicion-externa.ts",
+    "consultas:4": "tsx prisma/consultas/4-consultas-resumen.ts",
+    "consultas:5": "tsx prisma/consultas/5-subconsultas-con-operadores-basicos-de-comparacion.ts",
+    "consultas:6": "tsx prisma/consultas/6-subconsultas-con-all-y-any.ts",
+    "consultas:7": "tsx prisma/consultas/7-subconsultas-con-in-y-not-in.ts",
+    "consultas:8": "tsx prisma/consultas/8-subconsultas-con-exists-y-not-exists.ts",
+    "consultas:subconsultas": "npm run consultas:5 && npm run consultas:6 && npm run consultas:7 && npm run consultas:8",
+    "consultas:sql:1": "tsx prisma/consultas-sql/ejecutar.ts 1",
+    "consultas:sql:2": "tsx prisma/consultas-sql/ejecutar.ts 2",
+    "consultas:sql:3": "tsx prisma/consultas-sql/ejecutar.ts 3",
+    "consultas:sql:4": "tsx prisma/consultas-sql/ejecutar.ts 4",
+    "consultas:sql:5": "tsx prisma/consultas-sql/ejecutar.ts 5",
+    "consultas:sql:6": "tsx prisma/consultas-sql/ejecutar.ts 6",
+    "consultas:sql:7": "tsx prisma/consultas-sql/ejecutar.ts 7",
+    "consultas:sql:8": "tsx prisma/consultas-sql/ejecutar.ts 8",
+    "consultas:sql:subconsultas": "npm run consultas:sql:5 && npm run consultas:sql:6 && npm run consultas:sql:7 && npm run consultas:sql:8"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "prisma": "^6.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

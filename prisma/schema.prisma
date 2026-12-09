@@ -1,0 +1,53 @@
+// Esquema Prisma para PostgreSQL — equivalente al esquema MySQL de ventas
+// Mapeo de tipos MySQL -> Prisma/Postgres:
+//   INT UNSIGNED AUTO_INCREMENT PK  ->  Int @id @default(autoincrement())  (serial)
+//   VARCHAR(100)                    ->  String @db.VarChar(100)
+//   FLOAT / DOUBLE                   ->  Float  (en Postgres Prisma genera "double precision")
+//   DATE                             ->  DateTime @db.Date
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Cliente {
+  id        Int     @id @default(autoincrement())
+  nombre    String  @db.VarChar(100)
+  apellido1 String  @db.VarChar(100)
+  apellido2 String? @db.VarChar(100)
+  ciudad    String? @db.VarChar(100)
+  categoria Int?
+
+  pedidos Pedido[]
+
+  @@map("cliente")
+}
+
+model Comercial {
+  id        Int     @id @default(autoincrement())
+  nombre    String  @db.VarChar(100)
+  apellido1 String  @db.VarChar(100)
+  apellido2 String? @db.VarChar(100)
+  comision  Float?
+
+  pedidos Pedido[]
+
+  @@map("comercial")
+}
+
+model Pedido {
+  id          Int       @id @default(autoincrement())
+  total       Float
+  fecha       DateTime? @db.Date
+  idCliente   Int       @map("id_cliente")
+  idComercial Int       @map("id_comercial")
+
+  cliente   Cliente   @relation(fields: [idCliente], references: [id])
+  comercial Comercial @relation(fields: [idComercial], references: [id])
+
+  @@map("pedido")
+}
